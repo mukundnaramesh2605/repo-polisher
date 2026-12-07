@@ -114,12 +114,13 @@ def unverified_numbers(answer: str, source: str) -> list[str]:
     return sorted(answer_nums - source_nums)
 
 
-def check_numbers(final: str, repo: str) -> list[str]:
-    return unverified_numbers(final, preload(repo))
+def check_numbers(final: str, repo: str, seen: str = "") -> list[str]:
+    return unverified_numbers(final, preload(repo) + "\n" + seen)
 
 
-def review_repo(repo: str) -> str:
+def review_repo(repo: str) -> tuple[str, str]:
     final = ""
+    seen = []
     message = (
         f"Review the repo at {repo}.\n\n"
         "These files are already read for you. Do not re-read them:\n\n"
@@ -137,10 +138,11 @@ def review_repo(repo: str) -> str:
                 if calls:
                     print("TOOL CALL:", calls[0]["name"], calls[0]["args"])
                 elif type(m).__name__ == "ToolMessage":
+                    seen.append(str(m.content))
                     print("   result:", str(m.content)[:100].replace("\n", " "))
                 elif m.content:
                     final = m.content
-    return final
+    return final, "\n".join(seen)
 
 
 GITHUB_RE = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+?(?:\.git)?/?$")
