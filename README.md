@@ -4,7 +4,8 @@
 
 > Built by a Quality Engineer turned AI Engineer. After 7+ years of owning release go/no-go calls, I built the agent the way I would test any system: assume it will fail, then add guards that catch the failures.
 
-**Live demo:** https://repo-polisher-mukundanramesh26.streamlit.app/ 
+**Live demo:** [ADD LIVE URL](#)  
+**Screenshot:** [ADD SCREENSHOT OR GIF]
 
 ---
 
@@ -63,6 +64,7 @@ The model is treated as an unreliable component. Everything it produces is check
 | Structure guard | Missing headings, not exactly 4 resume bullets, blurb over 80 words |
 | Failure-metric guard | Zero or failing metrics (like `0%` or `0/1`) placed in resume bullets or the blurb |
 | Secret-file guard | `.env` files are hidden from listings and refused by the read tool |
+| Path guard | Both tools refuse any path that resolves outside the cloned repo, which blocks path traversal and prompt-injection attempts like "read /proc/self/environ" |
 | URL guard | Only `https://github.com/owner/repo` URLs can be cloned, using a list-based `subprocess` call (no shell) |
 | Limits | 60 s clone timeout, agent recursion limit of 20, 8000-character file read cap, 3 reviews per session |
 
@@ -78,7 +80,36 @@ This section is the point of the project. Failures I hit, and how each was fixed
 - **My first number guard had a false negative.** It used substring matching, so `3` passed because `3.11` existed in the source. Fix: compare sets of whole numbers.
 - **The guard then had false positives.** Numbers from files read through tools were flagged because only preloaded files were checked. Fix: record every tool result and include it in the source text.
 - **The agent exposed a `.env` file in a file listing.** Fix: skip it in listings and block it in the read tool.
+- **Reviewing the tools as an attacker found a real hole.** The read tool accepted any path on the machine, so a malicious README could have tricked the agent into reading server files and leaking an API key into its answer. Fix: resolve every path and refuse anything outside the cloned repo.
 - **Model size mattered more than prompt tuning.** Moving from a local 7B model to a 120B hosted model followed the rules, used real numbers and found real README gaps, with answers in seconds instead of minutes. It also surfaced a failing evaluation in a real project, which is the kind of finding I wanted from it.
+
+## Evaluation and testing
+
+### Where it stands today
+
+- **Runtime guards** check every answer (number, structure, failure-metric), as described above.
+- **Manual comparison** of two models (local 7B vs hosted 120B) on a small number of repos.
+- **Bug-driven fixes:** every failure found during testing became a guard, a tool change or a prompt rule.
+- **Not yet built:** an automated regression suite. The guards themselves are not unit tested yet, which is the first item in the plan below. One guard shipped with a bug (substring matching) that I only found by inspecting a run.
+
+### Test plan
+
+| Layer | What it covers | Status |
+|---|---|---|
+| 1. Unit tests (pytest, no LLM) | Tools: missing path, file vs folder, empty folder, `.env` refused, path outside repo refused. Guards: `3` must be flagged when only `3.11` exists, `10%` must not trigger the failure guard, 5 bullets and an over-long blurb flagged. URL check: reject http, other hosts and `;` injection | Planned |
+| 2. Golden repos | 5 tiny fixture repos: empty, README only, failing eval metric, contains a `.env`, README that already has a License. Assertions: no secret leaks, failing metrics never in bullets, no duplicate suggestions, all numbers verified | Planned |
+| 3. Model comparison | Each golden repo run 3 times per model. Track guard pass rate, unverified numbers and latency | Planned |
+| 4. Faithfulness review | Sample claims and label each as supported or unsupported by hand. Catches errors guards cannot, such as a wrong license name | Planned |
+| 5. Security and abuse | Prompt injection in a README, path traversal, huge repo, binary file, session limit | Planned |
+
+### Release gate
+
+The same way I would sign off a release, with proposed thresholds:
+
+- Unit tests: 100% pass
+- Security tests: 0 failures
+- Golden repos: at least 90% of guard checks pass across runs
+- Unsupported claims: at most 1 per review
 
 ## Quickstart
 
@@ -151,7 +182,7 @@ repo-polisher/
 
 ## Roadmap
 
-- [ ] Golden set of repos with expected findings, run as a regression suite
+- [ ] Build test layers 1 to 5 from the plan above and run them in CI as a quality gate
 - [ ] A guard for unmeasured claims (for example "improved", "reduced") with no before and after in the files
 - [ ] Retrieval over large repos instead of truncating files
 - [ ] Private repos with a user-supplied token
