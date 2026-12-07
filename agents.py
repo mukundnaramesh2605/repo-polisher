@@ -7,7 +7,7 @@ import os
 from langchain_groq import ChatGroq
 
 if os.getenv("GROQ_API_KEY"):
-    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+    llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
     print("Using Groq")
 else:
     llm = ChatOllama(model="qwen2.5:7b-instruct", temperature=0, num_ctx=8192)
@@ -32,6 +32,8 @@ Rules:
 - Plain wording, no em dashes.
 - Before suggesting a README improvement, check the README text you were given. Never suggest something it already has.
 - Resume bullets: write exactly 4, no more.
+- Never claim an improvement or optimization unless the files show a before and after. Report measurements as measurements.
+- If a result looks like a failure (for example 0/1), state it plainly and do not frame it as an achievement.
 """
 
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".gitignore",
