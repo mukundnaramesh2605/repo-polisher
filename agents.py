@@ -25,5 +25,9 @@ def read_file(path: str) -> str:
     except Exception as e:
         return f"Error reading file {path}: {e}"
 
-print(read_file.invoke({"path": "README.md"}))
-print(read_file.invoke({"path": "nope.txt"}))
+#print(read_file.invoke({"path": "README.md"}))
+#print(read_file.invoke({"path": "nope.txt"}))
+
+agent = create_agent(model=llm, tools=[list_repo_files, read_file], system_prompt=SYSTEM)
+result = agent.invoke({"messages": [{"role": "user", "content": "Polish the repo at ./temp"}]})
+print(result["messages"][-1].content)
