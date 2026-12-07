@@ -11,8 +11,8 @@ def list_repo_files(path: str=".") -> str:
 
 @tool
 def read_file(path: str) -> str:
+    """Read a file in the repo."""
     try:
-        """Read a file in the repo."""
         return Path(path).read_text(errors="ignore")
     except Exception as e:
         return f"Error reading file {path}: {e}"
