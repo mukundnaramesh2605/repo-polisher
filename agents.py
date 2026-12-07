@@ -7,4 +7,15 @@ def list_repo_files(path: str=".") -> str:
     """List files and folders at a path in the repo."""
     items = Path(path).iterdir()
     return "\n".join([str(item)+'\\' if item.is_dir() else str(item) for item in items if str(item) not in {".git", ".venv", "__pycache__", "node_modules",".gitignore",".gitattributes"}])
-print(list_repo_files.invoke({"path": "."}))
+#print(list_repo_files.invoke({"path": "."}))
+
+@tool
+def read_file(path: str) -> str:
+    try:
+        """Read a file in the repo."""
+        return Path(path).read_text(errors="ignore")
+    except Exception as e:
+        return f"Error reading file {path}: {e}"
+
+print(read_file.invoke({"path": "README.md"}))
+print(read_file.invoke({"path": "nope.txt"}))
