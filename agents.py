@@ -22,6 +22,8 @@ Rules:
 - LinkedIn blurb: under 80 words.
 - Use only facts from files you read. Never invent versions, metrics, or files.
 - Plain wording, no em dashes.
+- Before suggesting a README improvement, check the README text you were given. Never suggest something it already has.
+- Resume bullets: write exactly 4, no more.
 """
 
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".gitignore",
@@ -66,9 +68,23 @@ if not Path(repo).is_dir():
     print(f"Not a folder: {repo}")
     raise SystemExit
 
+def preload(repo: str) -> str:
+    wanted = {"README.md": 9000, "requirements.txt": 2000, "eval_results/summary.json": 3000}
+    parts = []
+    for rel, cap in wanted.items():
+        p = Path(repo) / rel
+        if p.is_file():
+            parts.append(f"=== {rel} ===\n{p.read_text(errors='ignore')[:cap]}")
+    return "\n\n".join(parts)
+
 final = ""
 for step in agent.stream(
-    {"messages": [{"role": "user", "content": f"Review the repo at {repo}"}]},
+    {"messages": [{"role": "user", "content": (
+    f"Review the repo at {repo}.\n\n"
+    "These files are already read for you. Do not re-read them:\n\n"
+    f"{preload(repo)}\n\n"
+    "You may read 1 or 2 more source files with the tools."
+),}]},
     config={"recursion_limit": 20},
     stream_mode="updates",
 ):
@@ -84,3 +100,16 @@ for step in agent.stream(
 
 print("\nFINAL ANSWER\n")
 print(final)
+import re
+
+def unverified_numbers(answer: str, source: str) -> list[str]:
+    nums = set(re.findall(r"\d+(?:\.\d+)?", answer))
+    return sorted(n for n in nums if n not in source)
+
+source_text = preload(repo)
+bad = unverified_numbers(final, source_text)
+
+if bad:
+    print(f"\n⚠️ UNVERIFIED NUMBERS (not found in the files read): {bad}")
+else:
+    print("\n✅ All numbers in the answer appear in the source files.")
