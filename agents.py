@@ -1,9 +1,13 @@
-from langchain_ollama import ChatOllama
-from langchain_core.tools import tool
-from pathlib import Path
-from langchain.agents import create_agent
-
 import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from langchain_core.tools import tool
+from langchain.agents import create_agent
+from langchain_ollama import ChatOllama
 from langchain_groq import ChatGroq
 
 if os.getenv("GROQ_API_KEY"):
@@ -26,18 +30,18 @@ Output EXACTLY three sections with these headings and nothing else:
 
 Rules:
 - README review: list 3 to 5 specific gaps or improvements to the existing README. Do NOT rewrite it. Only suggest additions, never invent content.
-- Resume bullets: exactly 4. Start with strong verbs like Built, Designed, Implemented, Evaluated. Never use "Contributed to" or "Managed". Use real numbers from the README or results files, such as chunk size, number of file types, threshold, latency, or accuracy. If a number is missing, write [ADD METRIC].
+- Resume bullets: write exactly 4. Start with strong verbs like Built, Designed, Implemented, Evaluated. Never use "Contributed to" or "Managed". Use real numbers from the README or results files, such as chunk size, number of file types, threshold, latency, or accuracy. If a number is missing, write [ADD METRIC].
 - LinkedIn blurb: under 80 words.
 - Use only facts from files you read. Never invent versions, metrics, or files.
 - Plain wording, no em dashes.
 - Before suggesting a README improvement, check the README text you were given. Never suggest something it already has.
-- Resume bullets: write exactly 4, no more.
 - Never claim an improvement or optimization unless the files show a before and after. Report measurements as measurements.
 - If a result looks like a failure (for example 0/1), state it plainly and do not frame it as an achievement.
 """
 
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".gitignore",
         ".gitattributes", ".env", ".DS_Store"}
+
 
 @tool
 def list_repo_files(path: str = ".") -> str:
@@ -59,6 +63,7 @@ def list_repo_files(path: str = ".") -> str:
         return "(empty folder)"
     return "\n".join(names)
 
+
 @tool
 def read_file(path: str) -> str:
     """Read a text file in the repo. Use only on files."""
@@ -69,14 +74,9 @@ def read_file(path: str) -> str:
     except Exception as e:
         return f"Error reading file {path}: {e}"
 
+
 agent = create_agent(model=llm, tools=[list_repo_files, read_file], system_prompt=SYSTEM)
 
-repo = input("Enter the repo path: ").strip()
-repo = str(Path(repo).expanduser())
-
-if not Path(repo).is_dir():
-    print(f"Not a folder: {repo}")
-    raise SystemExit
 
 def preload(repo: str) -> str:
     wanted = {"README.md": 9000, "requirements.txt": 2000, "eval_results/summary.json": 3000}
@@ -87,39 +87,73 @@ def preload(repo: str) -> str:
             parts.append(f"=== {rel} ===\n{p.read_text(errors='ignore')[:cap]}")
     return "\n\n".join(parts)
 
-final = ""
-for step in agent.stream(
-    {"messages": [{"role": "user", "content": (
-    f"Review the repo at {repo}.\n\n"
-    "These files are already read for you. Do not re-read them:\n\n"
-    f"{preload(repo)}\n\n"
-    "You may read 1 or 2 more source files with the tools."
-),}]},
-    config={"recursion_limit": 20},
-    stream_mode="updates",
-):
-    for node, update in step.items():
-        for m in update["messages"]:
-            calls = getattr(m, "tool_calls", None)
-            if calls:
-                print("TOOL CALL:", calls[0]["name"], calls[0]["args"])
-            elif type(m).__name__ == "ToolMessage":
-                print("   result:", str(m.content)[:100].replace("\n", " "))
-            elif m.content:
-                final = m.content
-
-print("\nFINAL ANSWER\n")
-print(final)
-import re
 
 def unverified_numbers(answer: str, source: str) -> list[str]:
-    nums = set(re.findall(r"\d+(?:\.\d+)?", answer))
-    return sorted(n for n in nums if n not in source)
+    pattern = r"(?<![\d.])\d+(?:\.\d+)*(?![\d.]*\d)"
+    answer_nums = set(re.findall(pattern, answer))
+    source_nums = set(re.findall(pattern, source))
+    return sorted(answer_nums - source_nums)
 
-source_text = preload(repo)
-bad = unverified_numbers(final, source_text)
 
-if bad:
-    print(f"\n⚠️ UNVERIFIED NUMBERS (not found in the files read): {bad}")
-else:
-    print("\n✅ All numbers in the answer appear in the source files.")
+def check_numbers(final: str, repo: str) -> list[str]:
+    return unverified_numbers(final, preload(repo))
+
+
+def review_repo(repo: str) -> str:
+    final = ""
+    message = (
+        f"Review the repo at {repo}.\n\n"
+        "These files are already read for you. Do not re-read them:\n\n"
+        f"{preload(repo)}\n\n"
+        "You may read 1 or 2 more source files with the tools."
+    )
+    for step in agent.stream(
+        {"messages": [{"role": "user", "content": message}]},
+        config={"recursion_limit": 20},
+        stream_mode="updates",
+    ):
+        for node, update in step.items():
+            for m in update["messages"]:
+                calls = getattr(m, "tool_calls", None)
+                if calls:
+                    print("TOOL CALL:", calls[0]["name"], calls[0]["args"])
+                elif type(m).__name__ == "ToolMessage":
+                    print("   result:", str(m.content)[:100].replace("\n", " "))
+                elif m.content:
+                    final = m.content
+    return final
+
+
+GITHUB_RE = re.compile(r"^https://github\.com/[\w.-]+/[\w.-]+?(?:\.git)?/?$")
+
+
+def clone_repo(url: str) -> str:
+    url = url.strip()
+    if not GITHUB_RE.match(url):
+        raise ValueError("Please paste a public URL like https://github.com/owner/repo")
+    tmp = tempfile.mkdtemp(prefix="repo_")
+    dest = f"{tmp}/repo"
+    subprocess.run(
+        ["git", "clone", "--depth", "1", url, dest],
+        check=True, capture_output=True, timeout=60,
+    )
+    return dest
+
+
+if __name__ == "__main__":
+    target = input("Repo path or GitHub URL: ").strip()
+    cloned = target.startswith("https://github.com/")
+    repo = clone_repo(target) if cloned else str(Path(target).expanduser())
+
+    if not Path(repo).is_dir():
+        print(f"Not a folder: {repo}")
+        raise SystemExit
+
+    final = review_repo(repo)
+    print("\nFINAL ANSWER\n")
+    print(final)
+    bad = check_numbers(final, repo)
+    print(f"\n⚠️ UNVERIFIED NUMBERS: {bad}" if bad else "\n✅ All numbers verified.")
+
+    if cloned:
+        shutil.rmtree(Path(repo).parent, ignore_errors=True)
