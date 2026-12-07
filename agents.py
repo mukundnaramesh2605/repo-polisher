@@ -42,6 +42,25 @@ Rules:
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".gitignore",
         ".gitattributes", ".env", ".DS_Store"}
 
+def structure_problems(final: str) -> list[str]:
+    problems = []
+    for h in ["## README review", "## Resume bullets", "## LinkedIn blurb"]:
+        if h not in final:
+            problems.append(f"missing heading: {h}")
+    if "## Resume bullets" in final and "## LinkedIn blurb" in final:
+        bullets_part = final.split("## Resume bullets")[1].split("## LinkedIn blurb")[0]
+        n = sum(1 for line in bullets_part.splitlines() if line.strip().startswith(("-", "*")))
+        if n != 4:
+            problems.append(f"expected 4 resume bullets, found {n}")
+        blurb = final.split("## LinkedIn blurb")[1]
+        if len(blurb.split()) > 80:
+            problems.append(f"blurb is {len(blurb.split())} words, limit is 80")
+    return problems
+
+def failure_metrics_in_wins(final: str) -> list[str]:
+    wins = final.split("## README review")[-1].split("## Resume bullets")[-1]
+    return re.findall(r"\b0\s?%|\b0/\d+\b", wins)
+
 
 @tool
 def list_repo_files(path: str = ".") -> str:
@@ -143,17 +162,27 @@ def clone_repo(url: str) -> str:
 if __name__ == "__main__":
     target = input("Repo path or GitHub URL: ").strip()
     cloned = target.startswith("https://github.com/")
-    repo = clone_repo(target) if cloned else str(Path(target).expanduser())
+    repo = None
 
-    if not Path(repo).is_dir():
-        print(f"Not a folder: {repo}")
-        raise SystemExit
+    try:
+        repo = clone_repo(target) if cloned else str(Path(target).expanduser())
 
-    final = review_repo(repo)
-    print("\nFINAL ANSWER\n")
-    print(final)
-    bad = check_numbers(final, repo)
-    print(f"\n⚠️ UNVERIFIED NUMBERS: {bad}" if bad else "\n✅ All numbers verified.")
+        if not Path(repo).is_dir():
+            print(f"Not a folder: {repo}")
+            raise SystemExit
 
-    if cloned:
-        shutil.rmtree(Path(repo).parent, ignore_errors=True)
+        final, seen = review_repo(repo)
+        print("\nFINAL ANSWER\n")
+        print(final)
+        bad = check_numbers(final, repo, seen)
+        print(f"\n⚠️ UNVERIFIED NUMBERS: {bad}" if bad else "\n✅ All numbers verified.")
+        for p in structure_problems(final):
+            print("⚠️ STRUCTURE:", p)
+        fails = failure_metrics_in_wins(final)
+        if fails:
+            print("⚠️ FAILING METRICS IN RESUME OR BLURB:", fails)
+
+    finally:
+        if cloned and repo:
+            shutil.rmtree(Path(repo).parent, ignore_errors=True)
+            print("Cleaned up cloned repo.")
