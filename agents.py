@@ -3,7 +3,15 @@ from langchain_core.tools import tool
 from pathlib import Path
 from langchain.agents import create_agent
 
-llm = ChatOllama(model="qwen2.5:7b-instruct", temperature=0, num_ctx=8192)
+import os
+from langchain_groq import ChatGroq
+
+if os.getenv("GROQ_API_KEY"):
+    llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+    print("Using Groq")
+else:
+    llm = ChatOllama(model="qwen2.5:7b-instruct", temperature=0, num_ctx=8192)
+    print("Using Ollama")
 
 SYSTEM = """
 You review portfolio repos for a Quality Engineer turned AI Engineer.
