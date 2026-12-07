@@ -37,6 +37,9 @@ Rules:
 - Before suggesting a README improvement, check the README text you were given. Never suggest something it already has.
 - Never claim an improvement or optimization unless the files show a before and after. Report measurements as measurements.
 - If a result looks like a failure (for example 0/1), state it plainly and do not frame it as an achievement.
+- Write as the repo's author, since the user will only paste their own repos.
+- Never put failing or zero metrics (like 0%, 0/1) in resume bullets or the blurb. Resume bullets show only strengths.
+- Put failing metrics under README review as an item named "Evaluation needs attention", stated plainly.
 """
 
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".gitignore",
