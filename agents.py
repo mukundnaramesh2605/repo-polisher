@@ -3,6 +3,13 @@ from langchain_core.tools import tool
 from pathlib import Path
 from langchain.agents import create_agent
 llm = ChatOllama(model="qwen2.5:7b-instruct", temperature=0)
+SYSTEM = """
+You polish portfolio repos for a Quality Engineer turned AI Engineer
+first list files, then read the README and 2 to 4 key files
+output three sections: README draft, 4 resume bullets, LinkedIn blurb under 80 words
+use only facts from the repo, never invent metrics, write [ADD METRIC] if a number is missing
+plain wording, no em dashes 
+"""
 @tool
 def list_repo_files(path: str=".") -> str:
     """List files and folders at a path in the repo."""
