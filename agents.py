@@ -121,7 +121,7 @@ def check_numbers(final: str, repo: str, seen: str = "") -> list[str]:
     return unverified_numbers(final, preload(repo) + "\n" + seen)
 
 
-def review_repo(repo: str) -> tuple[str, str]:
+def review_repo(repo: str, on_step=print) -> tuple[str, str]:
     final = ""
     seen = []
     message = (
@@ -139,10 +139,10 @@ def review_repo(repo: str) -> tuple[str, str]:
             for m in update["messages"]:
                 calls = getattr(m, "tool_calls", None)
                 if calls:
-                    print("TOOL CALL:", calls[0]["name"], calls[0]["args"])
+                    on_step(f"🔧 {calls[0]['name']}")
                 elif type(m).__name__ == "ToolMessage":
                     seen.append(str(m.content))
-                    print("   result:", str(m.content)[:100].replace("\n", " "))
+                    on_step("   read result")
                 elif m.content:
                     final = m.content
     return final, "\n".join(seen)
