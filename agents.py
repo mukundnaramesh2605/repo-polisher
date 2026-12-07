@@ -11,11 +11,21 @@ use only facts from the repo, never invent metrics, write [ADD METRIC] if a numb
 plain wording, no em dashes 
 """
 @tool
-def list_repo_files(path: str=".") -> str:
+def list_repo_files(path: str = ".") -> str:
     """List files and folders at a path in the repo."""
-    items = Path(path).iterdir()
-    return "\n".join([str(item)+'\\' if item.is_dir() else str(item) for item in items if str(item) not in {".git", ".venv", "__pycache__", "node_modules",".gitignore",".gitattributes"}])
-#print(list_repo_files.invoke({"path": "."}))
+    if not Path(path).exists():
+        return "Error: path not found"
+
+    skip = {".git", ".venv", "__pycache__", "node_modules", ".gitignore", ".gitattributes"}
+    names = []
+    for item in Path(path).iterdir():
+        if item.name in skip:
+            continue
+        names.append(item.name + "/" if item.is_dir() else item.name)
+
+    if not names:
+        return "(empty folder)"
+    return "\n".join(names)
 
 @tool
 def read_file(path: str) -> str:
@@ -30,4 +40,6 @@ def read_file(path: str) -> str:
 
 agent = create_agent(model=llm, tools=[list_repo_files, read_file], system_prompt=SYSTEM)
 result = agent.invoke({"messages": [{"role": "user", "content": "Polish the repo at ./temp"}]})
-print(result["messages"][-1].content)
+for m in result["messages"]:
+    print(type(m).__name__, "|", getattr(m, "tool_calls", ""), "|", str(m.content)[:200])
+    print("-" * 40)
