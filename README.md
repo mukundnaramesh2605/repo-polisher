@@ -4,8 +4,8 @@
 
 > Built by a Quality Engineer turned AI Engineer. After 7+ years of owning release go/no-go calls, I built the agent the way I would test any system: assume it will fail, then add guards that catch the failures.
 
-**Live demo:** [ADD LIVE URL](#)  
-**Screenshot:** [ADD SCREENSHOT OR GIF]
+**Live demo:** https://repo-polisher-mukundanramesh26.streamlit.app/
+**Screenshot:** 
 
 ---
 
