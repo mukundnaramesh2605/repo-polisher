@@ -3,3 +3,10 @@ repo-polisher FAIL 37
 Personal-AI-Knowledge-Assistant-using-Retrieval-Augmented-Generation-RAG- FAIL 29 
 sebi-circular-assistant FAIL 13 
 brand_visibility_intelligence_dashboard FAIL 33 
+langchain-langraph-bootcamp PASS 14 
+sampleproject PASS 14 
+micrograd PASS 22 
+minbpe PASS 29 
+markupsafe PASS 14 
+setup.py PASS 31 
+7b: 6 of 10 passed all checks

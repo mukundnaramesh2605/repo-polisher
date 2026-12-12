@@ -68,5 +68,95 @@
     ],
     "answer": "## README review\n- The README could benefit from a brief description of the project's goals and the key insights it aims to provide.\n- Consider adding a section on the data sources and their limitations, as this is already mentioned in the README but could be more detailed.\n- Include a mention of the performance metrics or evaluation results, if available.\n- Suggest adding a section on the project's limitations or assumptions, especially regarding the synthetic nature of the data.\n- Evaluation needs attention: The current evaluation section does not provide specific metrics or results, which would be useful for understanding the dashboard's effectiveness.\n\n## Resume bullets\n- Designed a multi-page Streamlit dashboard to analyze product listings from multiple shopping platforms.\n- Implemented a data cleaning pipeline that handles missing and invalid values, ensuring data integrity.\n- Evaluated the relationship between price, ratings, and search visibility, providing actionable insights.\n- Built a searchable product explorer page to facilitate detailed product-level analysis.\n- Optimized the dashboard for real-time updates, enhancing user interaction and data exploration.\n\n## LinkedIn blurb\nBuilt a multi-page Streamlit dashboard to analyze product listings from multiple shopping platforms. Implemented a robust data cleaning pipeline and evaluated the relationship between price, ratings, and search visibility. Optimized the dashboard for real-time updates, providing actionable insights for brand and pricing strategy.",
     "passed": false
+  },
+  "https://github.com/mukundnaramesh2605/langchain-langraph-bootcamp": {
+    "sha": "45982fb4cf804512ee62b0590c3f5f177d558f5f",
+    "seconds": 14,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [
+      "eval_results",
+      "src/evaluation.py"
+    ],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "   read result"
+    ],
+    "answer": "## README review\n- Evaluation needs attention: The README does not mention the evaluation results or any metrics from the evaluation.\n- README should include: A brief description of the project's purpose and goals.\n- README should include: A list of dependencies and their versions.\n- README should include: Instructions on how to run the evaluation.\n\n## Resume bullets\n- Designed and implemented a language processing pipeline using langchain and langraph.\n- Evaluated the performance of the pipeline with various text splitters and vector stores.\n- Implemented integration with Hugging Face and Ollama for model deployment.\n- Optimized the PDF and web scraping process to extract structured data.\n\n## LinkedIn blurb\nBuilt a language processing pipeline using langchain and langraph, evaluated its performance with various text splitters and vector stores, and integrated it with Hugging Face and Ollama for model deployment. Optimized the PDF and web scraping process to extract structured data.",
+    "passed": true
+  },
+  "https://github.com/pypa/sampleproject": {
+    "sha": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+    "seconds": 14,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [
+      "clones/pypa__sampleproject"
+    ],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result"
+    ],
+    "answer": "## README review\n- The README could include a brief description of the project's purpose or functionality.\n- Add a link to the project's source code or repository.\n- Include a section on how to install and run the project.\n- Mention the project's license.\n- Add a \"Project Status\" section to indicate the project's maturity.\n\n## Resume bullets\n- Designed a sample Python project for educational purposes.\n- Implemented a `pyproject.toml` configuration file for project metadata.\n- Evaluated the project's README for compliance with Python packaging standards.\n- Built a project webpage on PyPI and ensured it met hosting service display requirements.\n\n## LinkedIn blurb\nEnhanced a sample Python project for educational use, ensuring it adhered to Python packaging standards and was ready for hosting on PyPI. Improved the README to better guide users through project setup and usage.",
+    "passed": true
+  },
+  "https://github.com/karpathy/micrograd": {
+    "sha": "7bc720e951fe422b8f8814aa5aa1b64121d26b4c",
+    "seconds": 22,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [
+      "micrograd",
+      "micrograd/nn"
+    ],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "   read result"
+    ],
+    "answer": "## README review\n- Evaluation needs attention: The README does not mention the specific version of PyTorch required for the tests to run correctly.\n- Evaluation needs attention: The README lacks a section on how to install dependencies other than `micrograd` itself.\n- Evaluation needs attention: The README does not include any information on how to contribute to the project or report issues.\n\n## Resume bullets\n- Designed a tiny Autograd engine with a PyTorch-like API, consisting of 100 lines of code.\n- Implemented a small neural networks library on top of the Autograd engine, containing 50 lines of code.\n- Evaluated the engine's performance on a binary classification task, achieving a decision boundary on the moon dataset.\n- Trained and sampled from a full GPT-2-like transformer in a single file, showcasing advanced autograd capabilities.\n\n## LinkedIn blurb\nBuilt a tiny Autograd engine and a neural networks library with a PyTorch-like API. Trained a 2-layer neural network to achieve a decision boundary on the moon dataset. Also developed a GPT-2-like transformer in a single file, demonstrating advanced autograd capabilities.",
+    "passed": true
+  },
+  "https://github.com/karpathy/minbpe": {
+    "sha": "1acefe89412b20245db5a22d2a02001e547dc602",
+    "seconds": 29,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [],
+    "steps": [],
+    "answer": "## README review\n- The README could benefit from a brief description of the BPE algorithm and its significance in NLP.\n- Consider adding a section on the performance or limitations of the tokenizers.\n- Include a note on the dependencies and how to install them.\n- Mention the community extensions and provide a brief description of their purpose.\n\n## Resume bullets\n- Designed and implemented two BPE tokenizers: `BasicTokenizer` and `RegexTokenizer`.\n- Evaluated the tokenizers against the GPT-4 tokenizer from `tiktoken` library, ensuring feature parity.\n- Trained custom tokenizers on large datasets, achieving [ADD METRIC] vocabulary size.\n- Contributed to the development of a Rust implementation (`minbpe-rs`), enhancing cross-language compatibility.\n\n## LinkedIn blurb\nDeveloped and optimized BPE tokenizers for natural language processing, ensuring feature parity with GPT-4. Trained custom tokenizers on extensive datasets and contributed to a Rust implementation, enhancing cross-language compatibility.",
+    "passed": true
+  },
+  "https://github.com/pallets/markupsafe": {
+    "sha": "4e111271b1494995708a9e878a10829b5e10c7ba",
+    "seconds": 14,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [],
+    "steps": [],
+    "answer": "## README review\n- Evaluation needs attention: The README does not mention any evaluation metrics or results, which would be useful for potential contributors and users.\n- No mention of dependencies or installation instructions: The README should include a section detailing how to install and set up the package.\n- Lack of usage examples: While examples are provided, they could be more comprehensive to demonstrate different use cases.\n- No mention of supported Python versions: It would be helpful to specify which Python versions are supported.\n\n## Resume bullets\n- Designed and implemented a text object for safe HTML and XML usage\n- Evaluated and mitigated injection attacks in user-generated content\n- Built a robust markup escaping mechanism with comprehensive test cases\n- Implemented a safe string subclass with methods and operators that escape their arguments\n\n## LinkedIn blurb\nDeveloped a text object for safe HTML and XML usage, mitigating injection attacks. Implemented a robust markup escaping mechanism with comprehensive test cases, ensuring secure and reliable text handling.",
+    "passed": true
+  },
+  "https://github.com/navdeep-G/setup.py": {
+    "sha": "3a03ee20c0d2b795c8d5cb1aa1d7c3c6468d2ffc",
+    "seconds": 31,
+    "unverified_numbers": [],
+    "structure": [],
+    "failing_metrics": [],
+    "blocked_paths": [],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "\ud83d\udd27 read_file",
+      "   read result"
+    ],
+    "answer": "## README review\n- The README could benefit from a clear example of how to use the `setup.py` file in a project.\n- Add a section on how to integrate this `setup.py` with a `requirements.txt` file.\n- Include a note on how to handle dependencies and their versions.\n- Mention the importance of updating the `AUTHOR` and `EMAIL` fields with the project maintainer's information.\n- Add a section on how to run the `setup.py` commands, such as `upload` and `test`.\n\n## Resume bullets\n- Built a comprehensive `setup.py` file for Python projects, incorporating advanced patterns and best practices.\n- Designed a streamlined process for creating and uploading Python packages to PyPi using `setup.py`.\n- Implemented a `README.md` that serves as a guide for new Python developers.\n- Evaluated the effectiveness of the `setup.py` file through various project setups, ensuring seamless integration.\n\n## LinkedIn blurb\nDeveloped a robust `setup.py` file for Python projects, streamlining the process of package creation and deployment. Enhanced project setup with advanced patterns and best practices, ensuring ease of use for new developers. Authored a comprehensive README to guide users through the setup and integration process.",
+    "passed": true
   }
 }
