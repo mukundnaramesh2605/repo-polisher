@@ -1,0 +1,72 @@
+{
+  "https://github.com/mukundnaramesh2605/repo-polisher": {
+    "sha": "32dc90be9d25a4ca77eea299c0792a6c1e5b7c18",
+    "seconds": 37,
+    "unverified_numbers": [],
+    "structure": [
+      "expected 4 resume bullets, found 5"
+    ],
+    "failing_metrics": [],
+    "blocked_paths": [
+      "eval_results",
+      "agents.py"
+    ],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "   read result"
+    ],
+    "answer": "## README review\n- Evaluation needs attention: The evaluation summary is missing, which makes it hard to verify the agent's performance.\n- The project structure section could include more detail on the specific files and their roles.\n- The limitations section could mention that the agent may not handle repos with a large number of files or very large files well.\n- The roadmap section could specify a target date or milestone for completing the test layers.\n- The guards section could benefit from a more detailed explanation of how each guard works and the specific issues they address.\n\n## Resume bullets\n- Designed a LangChain agent to review GitHub repos and draft professional content.\n- Evaluated the agent's performance across various repositories, identifying key areas for improvement.\n- Implemented automated quality checks to ensure the agent's output is accurate and reliable.\n- Built a Streamlit web application to provide a user-friendly interface for interacting with the agent.\n- Optimized the agent's performance by moving file reading logic out of the prompt and into the code.\n\n## LinkedIn blurb\nWith over 7 years of experience in quality engineering, I've developed a LangChain agent that reviews GitHub repos and drafts professional content. This tool, built with automated quality checks and a Streamlit interface, ensures accuracy and reliability. By moving critical logic into the code, I've optimized performance and addressed key areas for improvement.",
+    "passed": false
+  },
+  "https://github.com/mukundnaramesh2605/Personal-AI-Knowledge-Assistant-using-Retrieval-Augmented-Generation-RAG-": {
+    "sha": "8149d83473c0bd794eab80c7cbb012b20e41c49b",
+    "seconds": 29,
+    "unverified_numbers": [],
+    "structure": [
+      "expected 4 resume bullets, found 5"
+    ],
+    "failing_metrics": [],
+    "blocked_paths": [],
+    "steps": [],
+    "answer": "## README review\n- Add a brief description of the key technologies used, such as the specific version of Streamlit, FAISS, and Sentence Transformers.\n- Include a note on the supported file types and their specific versions or libraries used.\n- Mention the confidence threshold value and its impact on the model's performance.\n- Add a section on the evaluation process, including the tools and methods used.\n- Include a note on the deployment process and any specific steps required.\n\n## Resume bullets\n- Built a privacy-friendly, document-grounded question-answering app using Streamlit, FAISS, and Sentence Transformers.\n- Designed a retrieval-augmented generation (RAG) system that indexes documents and retrieves relevant passages for context-aware responses.\n- Implemented a confidence guard mechanism to ensure answers are only provided when the retrieval score meets a threshold.\n- Evaluated the app's retrieval accuracy and latency, achieving [ADD METRIC] accuracy and [ADD METRIC] p95 latency.\n- Deployed the app on Streamlit Community Cloud for public access.\n\n## LinkedIn blurb\nPersonal AI Knowledge Assistant is a privacy-focused, document-grounded question-answering app built with Streamlit, FAISS, and Sentence Transformers. It indexes your documents, retrieves relevant passages, and generates context-aware answers. The app ensures accuracy through a confidence guard mechanism and is deployed on Streamlit Community Cloud for easy access.",
+    "passed": false
+  },
+  "https://github.com/mukundnaramesh2605/sebi-circular-assistant": {
+    "sha": "253efedcbbee936ea01d88bbd743ce689937a73b",
+    "seconds": 13,
+    "unverified_numbers": [],
+    "structure": [
+      "expected 4 resume bullets, found 3"
+    ],
+    "failing_metrics": [],
+    "blocked_paths": [
+      "eval_results",
+      "src"
+    ],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "   read result"
+    ],
+    "answer": "## README review\n- Evaluation needs attention: The README does not include any evaluation results or metrics, which is crucial for understanding the service's performance.\n- Quick start instructions could be more detailed: The README should provide more detailed steps for setting up the environment and running the service.\n- Data attribution is incomplete: The README should include the exact citation and link to the SEBI circular dataset from AIKosh.\n\n## Resume bullets\n- Designed a FastAPI service for answering questions about SEBI circulars.\n- Implemented a retrieval system using Qdrant and sentence-transformers.\n- Evaluated the service's performance but results are not yet available.\n\n## LinkedIn blurb\nBuilt a FastAPI service to answer questions about SEBI circulars with citations. Implemented a retrieval system using Qdrant and sentence-transformers. Currently evaluating the service's performance.",
+    "passed": false
+  },
+  "https://github.com/mukundnaramesh2605/brand_visibility_intelligence_dashboard": {
+    "sha": "84bd107be39c7ac5280a6f928ed9501741643793",
+    "seconds": 33,
+    "unverified_numbers": [],
+    "structure": [
+      "expected 4 resume bullets, found 5"
+    ],
+    "failing_metrics": [],
+    "blocked_paths": [],
+    "steps": [
+      "\ud83d\udd27 list_repo_files",
+      "   read result",
+      "   read result"
+    ],
+    "answer": "## README review\n- The README could benefit from a brief description of the project's goals and the key insights it aims to provide.\n- Consider adding a section on the data sources and their limitations, as this is already mentioned in the README but could be more detailed.\n- Include a mention of the performance metrics or evaluation results, if available.\n- Suggest adding a section on the project's limitations or assumptions, especially regarding the synthetic nature of the data.\n- Evaluation needs attention: The current evaluation section does not provide specific metrics or results, which would be useful for understanding the dashboard's effectiveness.\n\n## Resume bullets\n- Designed a multi-page Streamlit dashboard to analyze product listings from multiple shopping platforms.\n- Implemented a data cleaning pipeline that handles missing and invalid values, ensuring data integrity.\n- Evaluated the relationship between price, ratings, and search visibility, providing actionable insights.\n- Built a searchable product explorer page to facilitate detailed product-level analysis.\n- Optimized the dashboard for real-time updates, enhancing user interaction and data exploration.\n\n## LinkedIn blurb\nBuilt a multi-page Streamlit dashboard to analyze product listings from multiple shopping platforms. Implemented a robust data cleaning pipeline and evaluated the relationship between price, ratings, and search visibility. Optimized the dashboard for real-time updates, providing actionable insights for brand and pricing strategy.",
+    "passed": false
+  }
+}
